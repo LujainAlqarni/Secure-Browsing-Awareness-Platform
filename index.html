@@ -1,0 +1,758 @@
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>منصة التوعية والأمان | التوعية والاختبار</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        :root {
+            --color-background-dark: #1F2A40;
+            --color-primary-blue: #4D94FF;
+            --color-primary-blue-hover: #3D85E5;
+            --color-text-light: #E0E7FF;
+            --color-text-muted: #A0B0D0;
+            --color-card-dark: #2C3E50;
+            --color-card-dark-alt: #32475B;
+            --color-success: #3CB371;
+            --color-warning: #FF6347;
+            --color-moderate: #FFC300;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background-dark);
+            color: var(--color-text-light);
+            direction: rtl;
+        }
+
+        a {
+            color: var(--color-primary-blue);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        a:hover {
+            color: var(--color-primary-blue-hover);
+        }
+
+        /* الشريط العلوي */
+        .header {
+            background-color: var(--color-card-dark);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+            border-bottom-left-radius: var(--border-radius);
+            border-bottom-right-radius: var(--border-radius);
+            user-select: none;
+        }
+
+        .header .logo {
+            font-size: 1.7em;
+            font-weight: 700;
+            color: var(--color-text-light);
+            padding: 6px 14px;
+            border-radius: 8px;
+            background-color: #3D5A80;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header .nav a {
+            color: var(--color-text-light);
+            margin-right: 25px;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: inset 0 0 0 0 transparent;
+        }
+
+        .header .nav a:hover,
+        .header .nav .active {
+            background-color: var(--color-primary-blue);
+            color: var(--color-background-dark);
+            box-shadow: inset 0 0 12px var(--color-primary-blue);
+        }
+
+        /* القسم الافتتاحي */
+        .hero {
+            text-align: center;
+            padding: 90px 5% 70px;
+            background: linear-gradient(180deg, var(--color-background-dark) 0%, #151D2A 100%);
+            border-bottom: 4px solid var(--color-primary-blue);
+            user-select: none;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: var(--color-text-light);
+            text-shadow: 0 0 8px rgba(77, 148, 255, 0.7);
+        }
+
+        .hero p {
+            font-size: 1.15em;
+            margin-bottom: 45px;
+            color: var(--color-text-muted);
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+
+        .hero .cta-button {
+            background-color: var(--color-primary-blue);
+            color: var(--color-background-dark);
+            padding: 14px 40px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1.15em;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 15px rgba(77, 148, 255, 0.6);
+            transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+            user-select: none;
+        }
+
+        .hero .cta-button:hover {
+            background-color: var(--color-primary-blue-hover);
+            box-shadow: 0 8px 25px rgba(61, 133, 229, 0.8);
+        }
+
+        /* الأقسام العامة */
+        .section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .section h2 {
+            font-size: 2.2em;
+            color: var(--color-primary-blue);
+            margin-bottom: 45px;
+            text-align: right;
+            border-right: 6px solid var(--color-primary-blue);
+            padding-right: 20px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            user-select: none;
+            text-shadow: 0 0 6px rgba(77, 148, 255, 0.5);
+        }
+
+        /* المحتوى مقسم */
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            text-align: right;
+        }
+
+        /* البطاقات */
+        .signs-section,
+        .tips-section {
+            background-color: var(--color-card-dark-alt);
+            padding: 36px 32px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: box-shadow 0.4s ease;
+        }
+
+        .signs-section:hover,
+        .tips-section:hover {
+            box-shadow: 0 12px 30px rgba(61, 90, 130, 0.6);
+        }
+
+        .signs-section h3,
+        .tips-section h3 {
+            color: var(--color-text-light);
+            margin-top: 0;
+            padding-bottom: 14px;
+            border-bottom: 2.5px solid rgba(255, 255, 255, 0.12);
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* المؤشرات */
+        .sign-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 14px 18px;
+            border-right: 6px solid var(--color-warning);
+            background-color: #384961;
+            border-radius: 8px;
+            box-shadow: inset 0 0 8px rgba(255, 99, 71, 0.3);
+            transition: background-color 0.3s ease;
+            user-select: text;
+        }
+
+        .sign-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .sign-item:hover {
+            background-color: #415575;
+        }
+
+        .sign-item .icon-alert {
+            font-size: 1.5em;
+            color: var(--color-warning);
+            margin-left: 20px;
+            line-height: 1.3;
+            flex-shrink: 0;
+        }
+
+        .sign-item p {
+            margin: 0;
+            color: #d1d5de;
+            font-weight: 500;
+            line-height: 1.45;
+        }
+
+        .sign-item p strong {
+            color: var(--color-warning);
+            font-weight: 700;
+        }
+
+        /* النصائح */
+        .tips-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tips-list li {
+            padding: 12px 0;
+            border-bottom: 1.5px dashed rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #c0c9e0;
+            transition: color 0.3s ease;
+            cursor: default;
+        }
+
+        .tips-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* أيقونات */
+        .tips-do li i {
+            color: var(--color-success);
+            margin-left: 14px;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        .tips-do h3 {
+            color: var(--color-success);
+            user-select: none;
+        }
+
+        .tips-dont li i {
+            color: var(--color-warning);
+            margin-left: 14px;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        .tips-dont h3 {
+            color: var(--color-warning);
+            user-select: none;
+        }
+
+        /* قسم الاختبار */
+        .quiz-container {
+            padding: 42px 36px;
+            background-color: var(--color-card-dark-alt);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: right;
+            user-select: none;
+        }
+
+        .quiz-progress {
+            background-color: #344a67;
+            height: 10px;
+            border-radius: 6px;
+            margin-bottom: 36px;
+            overflow: hidden;
+            box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4D94FF 0%, #3D85E5 100%);
+            transition: width 0.5s ease-in-out;
+            border-radius: 6px 0 0 6px;
+        }
+
+        .quiz-question-box h4 {
+            font-size: 1.5em;
+            color: var(--color-primary-blue);
+            margin-bottom: 28px;
+            font-weight: 700;
+            user-select: text;
+        }
+
+        .quiz-options label {
+            display: block;
+            background-color: #344a67;
+            color: var(--color-text-light);
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, border 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+            font-weight: 600;
+            user-select: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .quiz-options label:hover {
+            background-color: #3f5a83;
+            box-shadow: 0 6px 14px rgba(61, 90, 130, 0.6);
+        }
+
+        .quiz-options input[type="radio"] {
+            display: none;
+        }
+
+        .quiz-options input[type="radio"]:checked + span {
+            border: 3px solid var(--color-primary-blue);
+            padding: 13px 17px; /* لتعويض الفرق بسبب الحدود */
+            background-color: #3D5A80;
+            box-shadow: 0 0 12px var(--color-primary-blue);
+            font-weight: 700;
+        }
+
+        .quiz-options input[type="radio"] + span {
+            display: block;
+            border-radius: 10px;
+            user-select: none;
+        }
+
+        .quiz-controls {
+            text-align: left;
+            margin-top: 38px;
+        }
+
+        .quiz-controls button {
+            background-color: var(--color-primary-blue);
+            color: var(--color-background-dark);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: background-color var(--transition-speed);
+            box-shadow: 0 6px 15px rgba(77, 148, 255, 0.7);
+            user-select: none;
+        }
+
+        .quiz-controls button:hover:not(:disabled) {
+            background-color: var(--color-primary-blue-hover);
+            box-shadow: 0 8px 25px rgba(61, 133, 229, 0.9);
+        }
+
+        .quiz-controls button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* قسم النتيجة */
+        .quiz-result h3 {
+            color: var(--color-primary-blue);
+            font-size: 1.9em;
+            font-weight: 700;
+            user-select: none;
+        }
+
+        .final-score {
+            font-size: 4.2em;
+            font-weight: 800;
+            margin: 26px 0;
+            user-select: text;
+        }
+
+        .result-success {
+    color: var(--color-success); /* أخضر (70% فما فوق) */
+}
+
+.result-moderate {
+    color: var(--color-moderate); /* أصفر (40% - 69%) */
+}
+
+.result-fail {
+    color: var(--color-warning); /* أحمر/برتقالي (أقل من 40%) */
+}
+
+        .btn-retry {
+            background-color: var(--color-success) !important;
+        }
+
+        /* التذييل */
+        .footer {
+            background-color: var(--color-card-dark);
+            color: var(--color-text-muted);
+            text-align: center;
+            padding: 22px 5%;
+            font-size: 0.92em;
+            margin-top: 60px;
+            user-select: none;
+            letter-spacing: 0.03em;
+        }
+
+        /* استجابة التصميم */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.4em;
+            }
+
+            .content-layout {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .header .nav a {
+                margin-right: 10px;
+                padding: 7px 14px;
+                font-size: 0.9rem;
+            }
+
+            .section {
+                padding: 40px 5%;
+            }
+
+            .quiz-container {
+                padding: 28px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-envelope"></i> منصة التوعية بالتصفح الآمن
+        </div>
+        <nav class="nav">
+            <a href="#home" class="active"><i class="fas fa-home"></i> الرئيسية</a>
+            <a href="#content"><i class="fas fa-book"></i> المحتوى التوعوي</a>
+            <a href="#quiz-start"><i class="fas fa-clipboard-list"></i> الاختبار التفاعلي</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>التصفح الآمن مسؤوليتنا المشتركة.</h1>
+        <p>منصة لرفع مستوى الوعي الأمني حول تصفح الإنترنت، وكيفية التعرف على المواقع والروابط المشبوهة وتجنب المخاطر الإلكترونية.</p>
+        <a href="#content" class="cta-button">تصفح المحتوى الآن <i class="fas fa-arrow-left"></i></a>
+    </section>
+
+    <section id="content" class="section">
+        <h2><i class="fas fa-book-open"></i> محتوى الدورة: التصفح الآمن</h2>
+        <div class="content-layout">
+
+            <div class="signs-section">
+                <h3 style="border-right: 6px solid var(--color-warning); padding-right: 14px;">
+                    <i class="fas fa-exclamation-triangle"></i> مؤشرات التصفح غير الآمن
+                </h3>
+                <div class="sign-item">
+                    <span class="icon-alert"><i class="fas fa-bell"></i></span>
+                    <p><strong>روابط مختصرة مشبوهة:</strong> الروابط المختصرة قد تخفي مواقع ضارة، تحقق من الرابط قبل الضغط.</p>
+                </div>
+                <div class="sign-item">
+                    <span class="icon-alert"><i class="fas fa-link"></i></span>
+                   <p><strong>تنزيل ملفات مشبوهة:</strong> الملفات من مواقع غير موثوقة قد تحتوي على برمجيات ضارة (Malware).</p>
+                </div>
+                <div class="sign-item">
+                    <span class="icon-alert"><i class="fas fa-file-alt"></i></span>
+                     <p><strong>تصفح غير آمن:</strong> إدخال بيانات في مواقع HTTP، تجاهل تحذيرات المتصفح، أو تجاوز التحذيرات يُشكل خطراً.</p>
+                </div>
+                
+            </div>
+
+            <div class="tips-section">
+                <div class="tips-do">
+                    <h3 style="border-right: 6px solid var(--color-success); padding-right: 14px;">
+                        <i class="fas fa-check-circle"></i> ✔ افعل
+                    </h3>
+                    <ul class="tips-list">
+       <li><i class="fas fa-check"></i> استخدم المواقع الرسمية فقط وتحقق من الدومين قبل إدخال أي بيانات.</li>
+            <li><i class="fas fa-check"></i> اضغط على الروابط المختصرة فقط إذا كانت من مصدر موثوق، واستخدم أدوات كشف الرابط الحقيقي مثل <a href="https://unshorten.me" target="_blank">unshorten.me</a>.</li>
+            <li><i class="fas fa-check"></i> نزّل الملفات والبرامج فقط من المواقع الرسمية وتحقق من نوع الملف قبل التنزيل.</li>
+            <li><i class="fas fa-check"></i> تأكد أن الموقع يبدأ بـ https قبل إدخال أي بيانات شخصية.</li>
+            <li><i class="fas fa-check"></i> حدث المتصفح ونظام التشغيل باستمرار للحماية من الثغرات.</li>
+
+        
+                    </ul>
+                </div>
+
+                <div class="tips-dont" style="margin-top: 36px;">
+                    <h3 style="border-right: 6px solid var(--color-warning); padding-right: 14px;">
+                        <i class="fas fa-times-circle"></i> ✘ لا تفعل
+                    </h3>
+                    <ul class="tips-list">
+                       <li><i class="fas fa-times"></i> لا تدخل مواقع مقرصنة أو تستخدم أدوات Cracks/Activation غير رسمية.</li>
+            <li><i class="fas fa-times"></i> لا تضغط على روابط مختصرة من مرسل مجهول.</li>
+            <li><i class="fas fa-times"></i> لا تضغط على زر Download في مواقع إعلانية أو مواقع مجانية مشبوهة.</li>
+            <li><i class="fas fa-times"></i> لا تتجاهل تحذيرات المتصفح عند دخول موقع غير آمن.</li>
+            <li><i class="fas fa-times"></i> لا تدخل بياناتك في صفحات HTTP غير مشفرة أو مواقع مشكوك فيها.</li>
+        
+        </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاختبار -->
+    <section id="quiz-start" class="section">
+        <h2><i class="fas fa-clipboard-list"></i> الاختبار التفاعلي</h2>
+        <div class="quiz-container" id="quiz-container">
+            <div class="quiz-progress">
+                <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+            </div>
+            <div class="quiz-question-box" id="quiz-question-box"></div>
+            <form class="quiz-options" id="quiz-options"></form>
+            <div class="quiz-controls">
+                <button id="next-btn" disabled>التالي</button>
+                <button id="retry-btn" style="display:none;">إعادة المحاولة</button>
+            </div>
+            <div class="quiz-result" id="quiz-result" style="display:none;"></div>
+        </div>
+    </section>
+
+    <script>
+        const quizData= [
+    {
+        question: "1. ما الذي يجب فعله قبل إدخال بياناتك في أي موقع إلكتروني؟",
+        options: [
+            "التأكد أن الموقع يبدأ بـ https",
+            "تجاهل تحذيرات المتصفح",
+            "استخدام أي رابط وجدته على الإنترنت",
+            "فتح الموقع في نافذة جديدة دون تحقق"
+        ],
+        correctIndex: 0
+    },
+    {
+        question: "2. عند استلام رابط مختصر من شخص مجهول، ماذا تفعل؟",
+        options: [
+            "اضغط عليه فوراً للتأكد من محتواه",
+            "استخدم أداة لفك الرابط مثل unshorten.me قبل الضغط",
+            "انسخ الرابط وشاركه مع زملائك",
+            "احفظ الرابط لوقت لاحق دون فتحه"
+        ],
+        correctIndex: 1
+    },
+    {
+        question: "3. أي من الممارسات التالية آمنة عند تنزيل الملفات؟",
+        options: [
+            "تنزيل الملفات من المواقع الرسمية فقط والتحقق من نوع الملف",
+            "تحميل أي ملف EXE أو ZIP يظهر على مواقع مجانية",
+            "فتح الملفات فوراً للتحقق من محتواها",
+            "تحميل الملفات من مواقع الإعلانات لتسريع العملية"
+        ],
+        correctIndex: 0
+    },
+    {
+        question: "4. ماذا تفعل إذا ظهر تحذير المتصفح عند دخول موقع؟",
+        options: [
+            "تجاهله واستمر بالتصفح",
+            "أغلق الموقع ولا تدخل بياناتك",
+            "ادخل بياناتك بسرعة قبل الإغلاق",
+            "أخبر صديقك بالاستمرار في التصفح"
+        ],
+        correctIndex: 1
+    },
+    {
+        question: "5. ما الذي يجب تجنبه عند تصفح الإنترنت؟",
+        options: [
+            "زيارة المواقع الرسمية",
+            "تجاهل تحذيرات الأمان",
+            "استخدام روابط موثوقة فقط",
+            "التحقق من الدومين قبل إدخال بياناتك"
+        ],
+        correctIndex: 1
+    },
+    {
+        question: "6. كيف يمكنك التحقق من أن الرابط المختصر آمن؟",
+        options: [
+            "تمرير المؤشر على الرابط لمشاهدة العنوان الكامل أو استخدام أداة unshorten.me",
+            "النقر مباشرة على الرابط للتحقق منه",
+            "مشاركته مع زملائك قبل التحقق",
+            "تجاهله دائماً"
+        ],
+        correctIndex: 0
+    },
+    {
+        question: "7. عند تنزيل برنامج من الإنترنت، أي قاعدة يجب اتباعها؟",
+        options: [
+            "تحميل البرامج من أي موقع مجاني",
+            "تنزيل البرنامج فقط من الموقع الرسمي أو متجر موثوق",
+            "فتح الملفات التنفيذية فور التنزيل للتحقق",
+            "مشاركة البرنامج مع الآخرين قبل التحقق"
+        ],
+        correctIndex: 1
+    },
+    {
+        question: "8. لماذا يجب تحديث المتصفح ونظام التشغيل باستمرار؟",
+        options: [
+            "لتسريع التصفح فقط",
+            "لحماية الجهاز من الثغرات والهجمات الإلكترونية",
+            "لتغيير شكل واجهة المتصفح",
+            "لتقليل حجم الملفات المحملة"
+        ],
+        correctIndex: 1
+    },
+    {
+        question: "9. ما الذي يجب فعله عند زيارة موقع غير رسمي يطلب معلومات شخصية؟",
+        options: [
+            "إدخال البيانات بسرعة قبل الإغلاق",
+            "التجاهل والخروج وعدم إدخال أي بيانات",
+            "نسخ البيانات وحفظها على جهازك",
+            "مشاركة الموقع مع زملائك للتحقق"
+        ],
+        correctIndex: 1
+    },
+    {
+        question: "10. ما هي أفضل طريقة للتحقق من المواقع قبل تنزيل أي ملف؟",
+        options: [
+            "زيارة أي رابط عشوائي على الإنترنت",
+            "استخدام المواقع الرسمية والتحقق من الدومين والتأكد من https",
+            "فتح المواقع المشبوهة لمجرد الفضول",
+            "تحميل الملفات من مواقع الإعلانات لأنها مجانية"
+        ],
+        correctIndex: 1
+    }
+];
+
+
+
+        const questionBox = document.getElementById('quiz-question-box');
+        const optionsForm = document.getElementById('quiz-options');
+        const nextBtn = document.getElementById('next-btn');
+        const retryBtn = document.getElementById('retry-btn');
+        const progressBar = document.getElementById('quiz-progress-bar');
+        const resultBox = document.getElementById('quiz-result');
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        function loadQuestion() {
+            selectedOption = null;
+            nextBtn.disabled = true;
+            resultBox.style.display = 'none';
+            retryBtn.style.display = 'none';
+
+            const q = quizData[currentQuestion];
+            questionBox.innerHTML = `<h4>${q.question}</h4>`;
+
+            optionsForm.innerHTML = '';
+            q.options.forEach((option, index) => {
+                const optionId = `option${index}`;
+                const optionElem = document.createElement('label');
+                optionElem.innerHTML = `
+                    <input type="radio" name="quiz-option" id="${optionId}" value="${index}" />
+                    <span>${option}</span>
+                `;
+                optionsForm.appendChild(optionElem);
+            });
+
+            const progressPercent = ((currentQuestion) / quizData.length) * 100;
+            progressBar.style.width = progressPercent + '%';
+        }
+
+        optionsForm.addEventListener('change', e => {
+            if (e.target.name === 'quiz-option') {
+                selectedOption = Number(e.target.value);
+                nextBtn.disabled = false;
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (selectedOption === quizData[currentQuestion].correctIndex) {
+                score++;
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        });
+
+        retryBtn.addEventListener('click', () => {
+            currentQuestion = 0;
+            score = 0;
+            loadQuestion();
+            nextBtn.style.display = 'inline-block';
+            retryBtn.style.display = 'none';
+        });
+
+        function showResult() {
+            questionBox.innerHTML = '';
+            optionsForm.innerHTML = '';
+            nextBtn.style.display = 'none';
+            retryBtn.style.display = 'inline-block';
+
+            const percentage = Math.round((score / quizData.length) * 100);
+            let resultMessage = '';
+            let resultClass = '';
+
+            if (percentage >= 70) {
+                resultMessage = 'ممتاز! أنت تفهم أساسيات  التصفح الآمن.';
+                resultClass = 'result-success';
+            } else if (percentage >= 40) {
+                resultMessage = 'جيد، لكن يمكنك تحسين معرفتك أكثر.';
+                resultClass = 'result-moderate';
+            } else {
+                resultMessage = 'يجب مراجعة المحتوى مرة أخرى لتعزيز أمانك الإلكتروني.';
+                resultClass = 'result-fail';
+            }
+
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `
+                <h3 class="${resultClass}">${resultMessage}</h3>
+                <div class="final-score">${percentage}%</div>
+            `;
+
+            progressBar.style.width = '100%';
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
+
+
+
+   
